@@ -1,0 +1,10 @@
+USE rigifix_app;
+
+CREATE TABLE IF NOT EXISTS admin_setup (
+  id TINYINT UNSIGNED NOT NULL,
+  completed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+INSERT IGNORE INTO admin_setup (id)
+SELECT 1 FROM users WHERE role = 'admin' LIMIT 1;
